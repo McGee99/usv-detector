@@ -1,0 +1,23 @@
+============================================================
+USV Detection Summary Report
+============================================================
+
+File: synthetic_usv.wav
+Duration: 0.10 seconds
+
+Detection Statistics:
+----------------------------------------
+Total USVs detected: 1
+Call rate: 597.90 calls/minute
+Mean duration: 100.35 ± 0.00 ms
+Mean frequency: 50.00 kHz
+Mean bandwidth: 100.00 kHz
+
+Individual Calls:
+----------------------------------------
+
+Call 1:
+  Time: 0.000s - 0.100s
+  Duration: 100.35 ms
+  Frequency range: 20.00 - 120.00 kHz
+  Peak frequency: 50.00 kHz
