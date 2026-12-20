@@ -1,128 +1,56 @@
 # USV Detector
 
-Python-based ultrasonic vocalization (USV) detection and analysis tool for rodent behavioral research.
+Python desktop application for detecting and reviewing ultrasonic vocalizations (USVs) in rodent audio recordings — a modern alternative to DeepSqueak.
 
-## Overview
+## Features
 
-This project aims to provide a modern, Python-based alternative to DeepSqueak for detecting and analyzing ultrasonic vocalizations in rodent recordings. The tool uses a two-phase approach:
-
-1. **Phase 1**: Classical signal processing for fast, accurate detection (no training data required)
-2. **Phase 2**: Neural network-based segmentation for refinement (coming soon)
-
-## Features (Planned)
-
-- GPU-accelerated audio processing
-- Linear-frequency spectrogram generation optimized for USV detection (20-120 kHz)
-- Classical detection algorithm (ContourUSV-inspired)
-- Export to DeepSqueak-compatible CSV format
-- Optional GUI for visualization and manual correction
-- Headless operation for HPC environments
+- **Audio pipeline:** SHA256 file validation, chunked streaming, bandpass filtering, resampling, STFT spectrograms, and PCEN normalization
+- **Detection:** ContourUSV-inspired classical detector with adaptive MAD-based thresholding and 8-connected component labeling, plus a non-maximum-suppression post-processor
+- **Persistence:** SQLite (WAL mode) with schema migrations and a repository layer
+- **Review:** audited review workflow for accepting and correcting detections
+- **Interfaces:** command-line interface and a PySide6 GUI
 
 ## Installation
 
-### Prerequisites
+Requires Python 3.10+.
 
-- Python 3.10 or higher
-- NVIDIA GPU with CUDA support (recommended but not required)
-- Windows/Linux/Mac
-
-### Setup Instructions (Windows)
-
-1. **Clone the repository:**
-```powershell
-cd C:\Users\jacob\Documents\GitHub
-git clone <your-repo-url> usv-detector
+```bash
+git clone https://github.com/McGee99/usv-detector.git
 cd usv-detector
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -e ".[gui,dev]"
 ```
 
-2. **Create a virtual environment:**
-```powershell
-python -m venv venv
-.\venv\Scripts\activate
-```
-
-3. **Install PyTorch with CUDA support:**
-```powershell
-# For CUDA 12.1 (RTX 4070)
-pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu121
-```
-
-4. **Install the package in development mode:**
-```powershell
-pip install -e ".[dev]"
-```
-
-5. **Verify installation:**
-```powershell
-python -c "import torch; print(f'PyTorch: {torch.__version__}'); print(f'CUDA available: {torch.cuda.is_available()}'); print(f'CUDA device: {torch.cuda.get_device_name(0) if torch.cuda.is_available() else \"N/A\"}')"
-```
-
-You should see:
-```
-PyTorch: 2.x.x
-CUDA available: True
-CUDA device: NVIDIA GeForce RTX 4070 Laptop GPU
-```
+Omit `gui` for a headless install.
 
 ## Project Structure
 
 ```
-usv-detector/
-├── pyproject.toml          # Project configuration and dependencies
-├── README.md               # This file
-├── usv_detector/          # Main package
-│   ├── __init__.py
-│   ├── core/              # Core detection/analysis (no GUI dependencies)
-│   │   ├── __init__.py
-│   │   ├── audio.py       # Audio loading and preprocessing
-│   │   ├── spectrogram.py # Spectrogram generation
-│   │   ├── detection.py   # USV detection algorithms
-│   │   └── features.py    # Feature extraction
-│   ├── ml/                # Neural network models (Phase 2)
-│   │   └── __init__.py
-│   ├── gui/               # Optional GUI (PySide6)
-│   │   └── __init__.py
-│   └── io/                # Import/export utilities
-│       └── __init__.py
-├── tests/                 # Unit tests
-│   └── __init__.py
-├── notebooks/             # Jupyter notebooks for experiments
-└── models/                # Trained model weights
+usv_detector/
+├── domain/     # Entities, enums, protocols
+├── core/       # SQLite database, migrations, repositories
+├── audio/      # Validation, streaming, filtering, spectrograms
+├── models/     # Detection models
+├── pipeline/   # Detection orchestration and post-processing
+├── review/     # Review session and audit engine
+├── ui/         # PySide6 GUI
+└── cli/        # Command-line interface
+tests/          # Integration tests
 ```
 
-## Development Status
+Design decisions and the delivery plan are documented in `ARCHITECTURE-5.md`.
 
-**Current Phase**: Project scaffolding and setup (Week 1)
+## Testing
 
-**Weekend Goals (Feb 15-16, 2026)**:
-- ✅ Project structure created
-- ⏳ Audio loading pipeline
-- ⏳ Spectrogram generation with visualization
-- ⏳ Basic classical detection algorithm
-- ⏳ CSV export functionality
-
-## Roadmap
-
-- **Months 1-2**: Classical detection pipeline, feature extraction, CI setup
-- **Months 3-5**: Neural network segmentation model (SqueakOut-style)
-- **Months 6-8**: GUI development, annotation tools, classification
-- **Months 9-12**: User testing, documentation, PyPI release, paper submission
-
-## Citation
-
-If you use this tool in your research, please cite:
-
+```bash
+pytest
 ```
-McGee, J. (2026). USV Detector: A Python-based tool for ultrasonic vocalization detection.
-GitHub repository: https://github.com/[your-username]/usv-detector
-```
+
+## Status
+
+In active development, delivered in incremental slices defined in the architecture spec. Slices 1 and 2 (audio pipeline, classical detection, persistence, review, and a minimal GUI/CLI) are implemented.
 
 ## License
 
-MIT License - see LICENSE file for details
-
-## Contact
-
-Jacob McGee - mcgee.jac@northeastern.edu
-
-Shansky Lab, Northeastern University
+MIT — see `LICENSE`.
