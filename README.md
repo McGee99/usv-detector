@@ -5,7 +5,7 @@ Python desktop application for detecting and reviewing ultrasonic vocalizations 
 ## Features
 
 - **Audio pipeline:** SHA256 file validation, chunked streaming, bandpass filtering, resampling, STFT spectrograms, and PCEN normalization
-- **Detection:** ContourUSV-inspired classical detector with adaptive MAD-based thresholding and 8-connected component labeling, plus a non-maximum-suppression post-processor
+- **Detection:** ContourUSV-inspired classical detector with adaptive MAD-based thresholding and 8-connected component labeling, plus overlapping-box merging
 - **Persistence:** SQLite (WAL mode) with schema migrations and a repository layer
 - **Review:** audited review workflow for accepting and correcting detections
 - **Interfaces:** command-line interface and a PySide6 GUI
