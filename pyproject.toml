@@ -2,21 +2,17 @@
 name = "usv-detector"
 version = "0.1.0"
 description = "Python-based ultrasonic vocalization detection and analysis tool"
-authors = [{name = "Jacob McGee", email = "mcgee.jac@northeastern.edu"}]
+authors = [{name = "Jacob McGee", email = "jacobmcgee1999@gmail.com"}]
 readme = "README.md"
 requires-python = ">=3.10"
 license = {text = "MIT"}
 
 dependencies = [
-    "torch>=2.0.0",
-    "torchaudio>=2.0.0",
-    "numpy>=1.24.0",
-    "scipy>=1.10.0",
-    "librosa>=0.10.0",
-    "soundfile>=0.12.0",
-    "pandas>=2.0.0",
-    "matplotlib>=3.7.0",
-    "scikit-image>=0.20.0",
+   "numpy>=1.24.0",
+   "scipy>=1.10.0",
+   "librosa>=0.10.0",
+   "soundfile>=0.12.0",
+   "typing_extensions>=4.0.0",
 ]
 
 [project.optional-dependencies]
